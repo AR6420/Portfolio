@@ -1,13 +1,7 @@
 import Convergence from '@/components/Convergence';
 import CopyCommand from '@/components/CopyCommand';
 import NpmDownloads from '@/components/NpmDownloads';
-import {
-  ArcLoop,
-  HydraDiagram,
-  RequestField,
-  SchematicDiagram,
-  TurnsDiagram,
-} from '@/components/Diagrams';
+import { ArcLoop, HydraDiagram, RequestField, TurnsDiagram } from '@/components/Diagrams';
 import {
   ARC,
   CREDENTIALS,
@@ -16,11 +10,12 @@ import {
   FIGURES,
   HERO,
   HYDRA,
-  PCB,
   PERSON,
   REDTEAM,
   TESSOLVE,
+  VOLUNTEERING,
 } from '@/lib/content';
+import { npmDownloads } from '@/lib/npm';
 
 function Out({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -33,7 +28,9 @@ function Out({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const downloads = await npmDownloads();
+
   return (
     <>
       <a className="skip" href="#work">
@@ -124,7 +121,9 @@ export default function Home() {
             <div>
               <dt>npm downloads</dt>
               <dd>
-                <NpmDownloads />
+                <a className="count" href={HYDRA.npm} target="_blank" rel="noopener noreferrer">
+                  <NpmDownloads initial={downloads} />
+                </a>
               </dd>
             </div>
             {HYDRA.results.map((result) => (
@@ -155,27 +154,19 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="pair" aria-label="More open-source projects">
-          <article>
+        <section className="arc" aria-labelledby="arc-title">
+          <div className="wrap split">
+            <div>
+              <h2 id="arc-title">{ARC.title}</h2>
+              <p className="meta">{ARC.meta}</p>
+              <p className="lead">{ARC.summary}</p>
+              <p className="note">{ARC.note}</p>
+              <p className="links">
+                <Out href={ARC.link}>GitHub</Out>
+              </p>
+            </div>
             <ArcLoop />
-            <h2>{ARC.title}</h2>
-            <p className="meta">{ARC.meta}</p>
-            <p>{ARC.summary}</p>
-            <p>{ARC.note}</p>
-            <p className="links">
-              <Out href={ARC.link}>GitHub</Out>
-            </p>
-          </article>
-          <article>
-            <SchematicDiagram />
-            <h2>{PCB.title}</h2>
-            <p className="meta">{PCB.meta}</p>
-            <p>{PCB.summary}</p>
-            <p>{PCB.note}</p>
-            <p className="links">
-              <Out href={PCB.link}>GitHub</Out>
-            </p>
-          </article>
+          </div>
         </section>
 
         <section className="experience" id="experience" aria-labelledby="experience-title">
@@ -221,9 +212,12 @@ export default function Home() {
                     <span>{EDUCATION.honor}</span>
                     <p>UT Dallas</p>
                   </li>
+                </ul>
+                <h2 className="second">Volunteering</h2>
+                <ul className="credentials">
                   <li>
-                    <span>{EDUCATION.leadership}</span>
-                    <p>UT Dallas</p>
+                    <span>{VOLUNTEERING.role}</span>
+                    <p>{VOLUNTEERING.place}</p>
                   </li>
                 </ul>
               </div>

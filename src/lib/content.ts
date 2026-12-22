@@ -26,9 +26,14 @@ export const HERO = {
   settled: 'I converge anyway.',
 };
 
-/** npm total on 22 December 2026, rounded down. The page swaps in the live count. */
+/**
+ * The npm package whose downloads the page counts. The exact total is fetched when
+ * the site is built and again in the browser. NPM_KNOWN is the total on
+ * 22 December 2026, used only if npm doesn't answer.
+ */
 export const NPM_PACKAGE = 'hail-hydra-cc';
-export const NPM_FALLBACK = '5,600+';
+export const NPM_KNOWN = 5674;
+export const NPM_SINCE = 2026;
 
 export const FIGURES = [
   { value: '5,000+', label: 'requests a day served by the engineering AI platform' },
@@ -47,8 +52,8 @@ export const TESSOLVE = {
       text: 'Datasheet questions, code review and test generation run through agents instead of a queue.',
     },
     {
-      title: 'Parts list to schematic',
-      text: 'A generator built on KiCad and an internal component library takes a workflow from weeks to minutes.',
+      title: 'Connected to the design tools',
+      text: 'It exchanges data with internal EDA tools, so engineers get help while they run design rule checks.',
     },
     {
       title: 'Runs on premises',
@@ -100,15 +105,6 @@ export const ARC = {
   link: 'https://github.com/AR6420/ARC_Studio',
 };
 
-export const PCB = {
-  title: 'PCB Agent',
-  meta: 'Open source',
-  summary:
-    'Reads a bill of materials, works out what each part is, and writes a KiCad schematic. You describe the connections in plain language and it draws them.',
-  note: 'Recognizes more than 25 component types from CSV, Excel or JSON.',
-  link: 'https://github.com/AR6420/PCB_Agent',
-};
-
 export const EXPERIENCE = [
   {
     period: 'Feb 2025 to now',
@@ -127,12 +123,6 @@ export const EXPERIENCE = [
     role: 'Data Engineer',
     place: 'Flexon Technologies, remote',
     text: 'Designed conversational flows and improved chatbot response quality by 30% through prompt engineering.',
-  },
-  {
-    period: 'May 2019 to Aug 2021',
-    role: 'Data Engineer',
-    place: 'Unosis, Bengaluru, India',
-    text: 'Automated data pipelines on AWS and replaced a phone menu with a voice bot that cut manual handling by 60%.',
   },
 ];
 
@@ -159,5 +149,9 @@ export const EDUCATION = {
   degree: 'MS in Business Analytics, Applied Machine Learning',
   school: 'The University of Texas at Dallas',
   honor: 'Scholar with Recognition',
-  leadership: 'Vice President, Graduate Student Assembly',
+};
+
+export const VOLUNTEERING = {
+  role: 'Vice President, Graduate Student Assembly',
+  place: 'UT Dallas',
 };

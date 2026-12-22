@@ -520,6 +520,15 @@ figcaption {
   background: var(--violet);
 }
 
+.count {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.count:hover {
+  color: var(--cyan);
+}
+
 /* Red-teaming */
 .turns {
   display: flex;
@@ -558,46 +567,27 @@ figcaption {
   border-top: 1px solid var(--line);
 }
 
-/* ARC Studio and PCB Agent */
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding-block: 0;
-}
-
-.pair article {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: clamp(40px, 5vw, 72px) var(--gutter);
+/* A.R.C Studio */
+.arc {
   background: var(--blue);
   color: var(--paper);
 }
 
-.pair article + article {
-  background: var(--cyan);
-  color: var(--ink);
-}
-
-.pair h2 {
-  margin-top: 28px;
-  font-size: clamp(28px, 3vw, 40px);
-}
-
-.pair .meta {
+.arc .meta {
+  margin-top: 12px;
   color: inherit;
 }
 
-.pair p {
-  max-width: 34em;
+.arc .lead {
+  margin-block: 24px 12px;
 }
 
-.pair .links {
-  margin-top: auto;
+.arc .links {
+  margin-top: 12px;
 }
 
-.pair :focus-visible {
-  outline-color: currentColor;
+.arc :focus-visible {
+  outline-color: var(--paper);
 }
 
 .loop,
@@ -657,13 +647,6 @@ figcaption {
   left: calc(50% - 12px);
 }
 
-.schematic {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-}
-
 /* Experience and record */
 .experience ol {
   margin-top: 40px;
@@ -692,6 +675,10 @@ figcaption {
 
 .record h2 {
   font-size: clamp(26px, 2.8vw, 36px);
+}
+
+.record .second {
+  margin-top: 48px;
 }
 
 .credentials {
@@ -766,7 +753,6 @@ footer h2 {
   .opening,
   .heading,
   .split,
-  .pair,
   .points {
     grid-template-columns: minmax(0, 1fr);
   }
