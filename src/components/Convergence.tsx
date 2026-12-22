@@ -42,9 +42,7 @@ export default function Convergence() {
         <p aria-live="polite">
           {HERO.early} {settled && HERO.settled}
         </p>
-        <label htmlFor="iteration">
-          Iteration <output htmlFor="iteration">{shown}</output> of {ATTEMPTS}
-        </label>
+        <label htmlFor="iteration">{HERO.slider}</label>
         <input
           id="iteration"
           type="range"
@@ -57,6 +55,9 @@ export default function Convergence() {
             setShown(Number(event.target.value));
           }}
         />
+        <output htmlFor="iteration">
+          {shown} of {ATTEMPTS}
+        </output>
       </div>
     </div>
   );

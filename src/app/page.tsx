@@ -56,9 +56,9 @@ export default async function Home() {
               <p className="proof">
                 {HERO.proof}{' '}
                 <a href={HYDRA.npm} target="_blank" rel="noopener noreferrer">
-                  <NpmDownloads initial={downloads} /> downloads of Hail Hydra
-                </a>{' '}
-                on npm.
+                  <NpmDownloads initial={downloads} /> npm downloads
+                </a>
+                .
               </p>
               <div className="actions">
                 <a className="button" href="#work">
@@ -101,10 +101,13 @@ export default async function Home() {
               <h2 id="hydra-title">{HYDRA.title}</h2>
               <p className="meta">{HYDRA.meta}</p>
               <p className="lead">{HYDRA.summary}</p>
+              {HYDRA.decisions.map((decision) => (
+                <p className="decision" key={decision}>
+                  {decision}
+                </p>
+              ))}
               <CopyCommand command={HYDRA.command} />
-              <p className="hosts">
-                Works in {HYDRA.hosts.slice(0, -1).join(', ')} and {HYDRA.hosts.at(-1)}.
-              </p>
+              <p className="hosts">{HYDRA.hosts}</p>
               <p className="links">
                 <Out href={HYDRA.github}>GitHub</Out>
                 <Out href={HYDRA.npm}>npm</Out>
@@ -133,21 +136,6 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="arc" aria-labelledby="arc-title">
-          <div className="wrap split">
-            <div>
-              <h2 id="arc-title">{ARC.title}</h2>
-              <p className="meta">{ARC.meta}</p>
-              <p className="lead">{ARC.summary}</p>
-              <p className="note">{ARC.note}</p>
-              <p className="links">
-                <Out href={ARC.link}>GitHub</Out>
-              </p>
-            </div>
-            <FeedbackChart />
-          </div>
-        </section>
-
         <section className="redteam" aria-labelledby="redteam-title">
           <div className="wrap">
             <div className="heading">
@@ -168,6 +156,21 @@ export default async function Home() {
             <p className="links">
               <Out href={REDTEAM.link}>Read the write-up on Kaggle</Out>
             </p>
+          </div>
+        </section>
+
+        <section className="arc" aria-labelledby="arc-title">
+          <div className="wrap split">
+            <div>
+              <h2 id="arc-title">{ARC.title}</h2>
+              <p className="meta">{ARC.meta}</p>
+              <p className="lead">{ARC.summary}</p>
+              <p className="note">{ARC.note}</p>
+              <p className="links">
+                <Out href={ARC.link}>GitHub</Out>
+              </p>
+            </div>
+            <FeedbackChart />
           </div>
         </section>
 

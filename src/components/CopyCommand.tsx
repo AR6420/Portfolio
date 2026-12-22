@@ -23,11 +23,14 @@ export default function CopyCommand({ command }: { command: string }) {
   return (
     <div className="command">
       <code>{command}</code>
-      <button type="button" onClick={copy} aria-label={`Copy ${command}`}>
-        <span aria-live="polite">
-          {state === 'copied' ? 'Copied' : state === 'failed' ? 'Select it' : 'Copy'}
-        </span>
+      <button type="button" onClick={copy}>
+        {state === 'copied' ? 'Copied' : state === 'failed' ? 'Select it' : 'Copy'}
+        <span className="hidden"> the install command</span>
       </button>
+      <span className="hidden" role="status">
+        {state === 'copied' && 'Copied to the clipboard'}
+        {state === 'failed' && 'Copying failed. Select the command instead.'}
+      </span>
     </div>
   );
 }

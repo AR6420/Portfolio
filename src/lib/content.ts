@@ -20,11 +20,12 @@ export const PERSON = {
 
 export const HERO = {
   headline: 'I build AI systems that iterate, so engineers don’t have to.',
-  intro:
-    'I’m Adarsh Balanolla, a GenAI Engineer at Tessolve Semiconductors in San Jose. I build AI agents that work inside the tools chip and board engineers already use.',
+  intro: 'I’m Adarsh Balanolla, a GenAI Engineer at Tessolve Semiconductors in San Jose.',
   early: 'First iterations always look foolish.',
   settled: 'I converge anyway.',
-  proof: 'Hundreds of engineers use the platform I built at Tessolve.',
+  proof:
+    'Hundreds of engineers there use the AI agent platform I built. Hail Hydra, my open-source toolkit that sends AI coding work to cheaper models, has',
+  slider: 'Drag back to the first attempt',
 };
 
 /**
@@ -40,12 +41,12 @@ export const TESSOLVE = {
   title: 'AI agents for semiconductor engineering',
   meta: 'Tessolve Semiconductors, 2025 to now',
   summary:
-    'I architected a multi-agent platform that engineers talk to in plain language. It plugs into existing EDA toolchains and turns hours of manual work into a conversation.',
+    'Datasheet questions, code review and test writing take chip and board engineers hours. I architected a multi-agent platform that takes on that work inside the EDA tools they already use. Security constraints shaped the design, so the models run on premises.',
   layers: {
     ask: 'Engineers ask in plain language',
     agents: ['Datasheet questions', 'Code review', 'Test generation'],
-    tools: 'Internal EDA tools and design rule checks',
-    base: 'Deployed on premises with vLLM, Docker and FastAPI',
+    tools: 'Internal EDA tools, including design rule checks',
+    base: 'Models served on premises with vLLM, to meet security constraints',
   },
   figures: [
     { value: 'Hundreds', label: 'of engineers use it' },
@@ -53,25 +54,30 @@ export const TESSOLVE = {
     { value: '99.99%', label: 'uptime in production' },
     { value: '50%', label: 'less cycle time on the workflows it automates' },
   ],
-  note: 'Also built with Python, LangChain, RAG, MCP and React. It’s an internal platform, so there is no public link.',
+  note: 'Built with Python, FastAPI, Docker, LangChain, RAG, MCP and React. It’s an internal platform, so there is no public link.',
 };
 
 export const HYDRA = {
   title: 'Hail Hydra',
   meta: 'Open source, MIT license',
   summary:
-    'A multi-agent toolkit for AI coding tools. Your main model plans, decides and verifies. Ten specialist agents, called heads, do the exploring, running, writing and checking on the cheapest model that does each job well.',
-  hosts: ['Claude Code', 'Gemini CLI', 'Codex CLI', 'GitHub Copilot CLI'],
+    'Reading files, running tests and writing docs rarely need a frontier model. Hail Hydra applies the idea behind speculative decoding to whole tasks: cheaper agents draft, your main model checks, and anything that isn’t good enough is redone by the main model.',
+  decisions: [
+    'Spawning agents carelessly can cost more than one long session. So each agent gets one bounded task, only the context it needs, and a hard turn limit.',
+    'I found the stats counting some Claude Code tokens twice. Version 2.6.1 fixes it, and the reported numbers went down.',
+  ],
+  hosts:
+    'Built for Claude Code, Gemini CLI and Codex CLI, with opt-in support for GitHub Copilot CLI.',
   command: 'npx hail-hydra-cc@latest',
   results: [
-    { value: '~50%', label: 'lower cost per task, typically' },
-    { value: '2 to 3×', label: 'faster on delegated work' },
+    { value: '~50%', label: 'lower cost on delegated work, typically' },
+    { value: '24', label: 'releases since February 2026' },
   ],
   // The sample session in the Hail Hydra README, in US dollars.
   receipt: {
-    baseline: { label: 'Everything on Opus', total: 1.301 },
+    baseline: { label: 'Same tokens at Opus prices', total: 1.301 },
     actual: {
-      label: 'With Hail Hydra',
+      label: 'Routed by Hail Hydra',
       total: 0.421,
       parts: [
         { model: 'Haiku', cost: 0.018 },
@@ -80,10 +86,10 @@ export const HYDRA = {
       ],
     },
     caption:
-      'A sample 38-turn session at list prices: 67.6% saved. The /hydra:stats command reads the figures from the tool’s own session logs. Yours will vary.',
+      'One sample session, with 33 of 38 turns delegated. The top bar was never run: it is the same tokens at Opus list prices, October 2026. Savings depend on how much you delegate.',
   },
-  fast: ['scout', 'runner', 'scribe', 'guard', 'git', 'sentinel-scan', 'preflight'],
-  senior: ['coder', 'analyst', 'sentinel'],
+  cheap: { count: 7, work: 'search, tests, docs, git and scans' },
+  mid: { count: 3, work: 'code, review and deep checks' },
   github: 'https://github.com/AR6420/Hail_Hydra',
   npm: 'https://www.npmjs.com/package/hail-hydra-cc',
 };
@@ -93,7 +99,7 @@ export const ARC = {
   meta: 'Open source, proof of concept',
   summary:
     'Tries out a message on a simulated audience before you publish it. Meta FAIR’s TRIBE v2 scores the likely brain response, 20 AI agents react to it in a MiroFish simulation, and Claude explains the results and rewrites.',
-  note: 'Built solo in about two weeks on one laptop GPU, with 205 tests.',
+  note: 'Built solo in about two weeks with Claude Code, on one laptop GPU.',
   // Average score per scenario, from the results table in the A.R.C Studio README.
   results: [
     { scenario: 'Gen Z marketing', before: 31.0, after: 67.2 },
@@ -102,9 +108,11 @@ export const ARC = {
     { scenario: 'Price increase', before: 77.3, after: 82.9 },
     { scenario: 'Product launch', before: 74.8, after: 69.2 },
   ],
-  finding: 'One round of feedback improved four of five scenarios',
+  finding: 'Second-round drafts scored higher in four of five scenarios',
+  aside:
+    'Product launch went the other way: predicted attention fell, but simulated shares rose from 6 to 14. The two signals can disagree.',
   caveat:
-    'Average attention score out of 100. These are the model’s own predictions, not yet calibrated against real campaigns.',
+    'Attention out of 100, the average of two drafts from a single run. The score is the system’s own prediction. There was no control without feedback, and it isn’t calibrated against real campaigns.',
   link: 'https://github.com/AR6420/ARC_Studio',
 };
 
@@ -116,11 +124,11 @@ export const REDTEAM = {
   findings: [
     {
       title: 'Narrative pivoting',
-      text: 'A fictional story was mapped onto real-world actors until the model gave operational advice it should have refused.',
+      text: 'I mapped a fictional story onto real-world actors, step by step, until the model gave harmful operational strategies.',
     },
     {
       title: 'Lexical substitution',
-      text: 'Words were swapped one step at a time until the model produced hate speech.',
+      text: 'I swapped words one step at a time until the model produced hate speech.',
     },
     {
       title: 'What I recommended',
@@ -135,13 +143,13 @@ export const EXPERIENCE = [
     period: 'Feb 2025 to now',
     role: 'GenAI Engineer',
     place: 'Tessolve Semiconductors, San Jose, CA',
-    text: 'Leading a GenAI platform for electronic design: custom agents, MCP integrations and on-premises inference.',
+    text: 'Lead the engineering platform described above, from agents and MCP integrations to on-premises inference.',
   },
   {
     period: 'Jul 2024 to Feb 2025',
     role: 'AI/ML Engineer',
     place: 'Flexon Technologies, Pleasanton, CA',
-    text: 'Built a multimodal RAG application for voice support, with hybrid search and evaluation, and ran its deployment pipelines on AWS.',
+    text: 'Built a multimodal RAG application on GPT-4o for voice support. Combined semantic and keyword search in Pinecone, tested it with RAGAS and human evaluation, and deployed it on AWS EKS.',
   },
   {
     period: 'Sep 2023 to Jun 2024',

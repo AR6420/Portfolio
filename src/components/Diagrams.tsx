@@ -19,47 +19,74 @@ export function PlatformLayers() {
   );
 }
 
-/** One main model, ten heads: seven on cheap models and three on mid-tier ones. */
+/** The main model plans, ten cheaper agents draft, and the main model checks their work. */
 export function HydraDiagram() {
-  const heads = [
-    ...HYDRA.fast.map((name) => ({ name, senior: false })),
-    ...HYDRA.senior.map((name) => ({ name, senior: true })),
+  const cheap = '#00e2ff';
+  const mid = '#a68bff';
+  const agents = [
+    ...Array.from({ length: HYDRA.cheap.count }, () => ({ color: cheap, width: 3, radius: 9 })),
+    ...Array.from({ length: HYDRA.mid.count }, () => ({ color: mid, width: 7, radius: 14 })),
   ];
   return (
     <figure className="hydra">
       <svg
-        viewBox="0 0 620 560"
+        viewBox="0 0 620 440"
         role="img"
-        aria-label={`The main model hands work to ten heads. Seven fast ones: ${HYDRA.fast.join(', ')}. Three senior ones: ${HYDRA.senior.join(', ')}.`}
+        aria-label="The main model plans and hands work to ten agents. Their drafts come back to the main model, which checks them and redoes anything that isn’t good enough."
       >
-        {heads.map((head, i) => {
-          const y = 34 + i * 52 + (head.senior ? 20 : 0);
+        {agents.map((agent, i) => {
+          const y = 20 + i * 32 + Math.max(0, i - HYDRA.cheap.count + 1) * 8;
           return (
-            <g key={head.name} fill={head.senior ? '#a68bff' : '#00e2ff'}>
+            <g key={i}>
               <path
                 fill="none"
-                stroke={head.senior ? '#a68bff' : '#00e2ff'}
-                strokeWidth={head.senior ? 8 : 3}
-                d={`M92 280C250 280 230 ${y} ${head.senior ? 384 : 390} ${y}`}
+                stroke={agent.color}
+                strokeWidth={agent.width}
+                d={`M70 190C190 190 190 ${y} 310 ${y}S430 190 550 190`}
               />
-              <circle cx={head.senior ? 400 : 402} cy={y} r={head.senior ? 16 : 11} />
-              <text x="430" y={y + 8} fill="#ffffff" fontSize="25">
-                {head.name}
-              </text>
+              <circle fill={agent.color} cx="310" cy={y} r={agent.radius} />
             </g>
           );
         })}
-        <circle fill="#ffffff" cx="76" cy="280" r="62" />
-        <text fontSize="23" fontWeight="640" fill="#0a0b10" x="76" y="276" textAnchor="middle">
-          Main
-        </text>
-        <text fontSize="23" fontWeight="640" fill="#0a0b10" x="76" y="301" textAnchor="middle">
-          model
+        <path
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="3"
+          strokeDasharray="3 8"
+          strokeLinecap="round"
+          d="M550 256C550 400 470 408 310 408S70 400 70 268"
+        />
+        <path
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="3"
+          strokeLinecap="round"
+          d="M59 281 70 266 81 281"
+        />
+        {[
+          { x: 70, label: 'Plan' },
+          { x: 550, label: 'Check' },
+        ].map(({ x, label }) => (
+          <g key={label}>
+            <circle fill="#ffffff" cx={x} cy="190" r="62" />
+            <text x={x} y="198" fontSize="25" fontWeight="640" fill="#0a0b10" textAnchor="middle">
+              {label}
+            </text>
+          </g>
+        ))}
+        <rect x="160" y="390" width="300" height="38" fill="#0a0b10" />
+        <text x="310" y="417" fontSize="24" fill="#ffffff" textAnchor="middle">
+          Not good enough? Redo
         </text>
       </svg>
       <figcaption>
-        <span className="key fast">Seven heads on cheap, fast models</span>
-        <span className="key senior">Three heads on mid-tier models</span>
+        <span className="key main">Your main model plans and checks</span>
+        <span className="key">
+          {HYDRA.cheap.count} agents on cheap models: {HYDRA.cheap.work}
+        </span>
+        <span className="key mid">
+          {HYDRA.mid.count} on mid-tier models: {HYDRA.mid.work}
+        </span>
       </figcaption>
     </figure>
   );
@@ -133,6 +160,12 @@ export function FeedbackChart() {
           </li>
         ))}
       </ul>
+      <p className="legend">
+        <span className="before-key">Round one</span>
+        <span className="after-key">Round two</span>
+        <span className="fell-key">Round two, lower</span>
+      </p>
+      <p className="aside">{ARC.aside}</p>
       <figcaption>{ARC.caveat}</figcaption>
     </figure>
   );
