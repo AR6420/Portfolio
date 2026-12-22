@@ -1,44 +1,255 @@
-'use client';
+import Convergence from '@/components/Convergence';
+import CopyCommand from '@/components/CopyCommand';
+import NpmDownloads from '@/components/NpmDownloads';
+import {
+  ArcLoop,
+  HydraDiagram,
+  RequestField,
+  SchematicDiagram,
+  TurnsDiagram,
+} from '@/components/Diagrams';
+import {
+  ARC,
+  CREDENTIALS,
+  EDUCATION,
+  EXPERIENCE,
+  FIGURES,
+  HERO,
+  HYDRA,
+  PCB,
+  PERSON,
+  REDTEAM,
+  TESSOLVE,
+} from '@/lib/content';
 
-import { useState, useCallback } from 'react';
-import SmoothScroll from '@/components/effects/SmoothScroll';
-import LoadingScreen from '@/components/ui/LoadingScreen';
-import CustomCursor from '@/components/ui/CustomCursor';
-import HeroShader from '@/components/hero/HeroShader';
-import HeroText from '@/components/hero/HeroText';
-import ScrollImplosion from '@/components/hero/ScrollImplosion';
-import WhatIBuild from '@/components/sections/WhatIBuild';
-import ImpactStats from '@/components/sections/ImpactStats';
-import FeaturedWork from '@/components/sections/FeaturedWork';
-import Credentials from '@/components/sections/Credentials';
-import About from '@/components/sections/About';
-import Footer from '@/components/layout/Footer';
+function Out({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a className="out" href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      </svg>
+    </a>
+  );
+}
 
 export default function Home() {
-  const [loading, setLoading] = useState(true);
-  const handleLoadingComplete = useCallback(() => setLoading(false), []);
-
   return (
-    <SmoothScroll>
-      {loading && <LoadingScreen onComplete={handleLoadingComplete} />}
-      <CustomCursor />
+    <>
+      <a className="skip" href="#work">
+        Skip to the work
+      </a>
+
+      <header className="site wrap">
+        <a className="name" href="#top">
+          {PERSON.name}
+        </a>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
 
       <main>
-        <ScrollImplosion ready={!loading}>
-          <HeroShader />
-          <HeroText />
-        </ScrollImplosion>
+        <div className="hero">
+          <div className="wrap opening" id="top">
+            <h1>{HERO.headline}</h1>
+            <div>
+              <p>{HERO.intro}</p>
+              <div className="actions">
+                <a className="button" href="#work">
+                  See the work
+                </a>
+                <a className="button quiet" href={PERSON.resume}>
+                  Résumé (PDF)
+                </a>
+              </div>
+            </div>
+          </div>
+          <Convergence />
+        </div>
 
-        <section className="min-h-screen flex flex-col items-center justify-center px-4">
-          <WhatIBuild />
-          <ImpactStats />
+        <section className="tessolve" id="work" aria-labelledby="tessolve-title">
+          <div className="wrap">
+            <div className="heading">
+              <h2 id="tessolve-title">{TESSOLVE.title}</h2>
+              <div>
+                <p className="meta">{TESSOLVE.meta}</p>
+                <p className="lead">{TESSOLVE.summary}</p>
+              </div>
+            </div>
+            <RequestField />
+            <dl className="figures">
+              {FIGURES.map((figure) => (
+                <div key={figure.value}>
+                  <dt>{figure.label}</dt>
+                  <dd>{figure.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul className="points">
+              {TESSOLVE.points.map((point) => (
+                <li key={point.title}>
+                  <h3>{point.title}</h3>
+                  <p>{point.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="stack">
+              Built with {TESSOLVE.stack.slice(0, -1).join(', ')} and {TESSOLVE.stack.at(-1)}.{' '}
+              {TESSOLVE.note}
+            </p>
+          </div>
         </section>
 
-        <FeaturedWork />
-        <Credentials />
-        <About />
-        <Footer />
+        <section className="hydra-band" aria-labelledby="hydra-title">
+          <div className="wrap split">
+            <div>
+              <h2 id="hydra-title">{HYDRA.title}</h2>
+              <p className="meta">{HYDRA.meta}</p>
+              <p className="lead">{HYDRA.summary}</p>
+              <CopyCommand command={HYDRA.command} />
+              <p className="hosts">
+                Works in {HYDRA.hosts.slice(0, -1).join(', ')} and {HYDRA.hosts.at(-1)}.
+              </p>
+              <p className="links">
+                <Out href={HYDRA.github}>GitHub</Out>
+                <Out href={HYDRA.npm}>npm</Out>
+              </p>
+            </div>
+            <HydraDiagram />
+          </div>
+          <dl className="wrap figures four">
+            <div>
+              <dt>npm downloads</dt>
+              <dd>
+                <NpmDownloads />
+              </dd>
+            </div>
+            {HYDRA.results.map((result) => (
+              <div key={result.label}>
+                <dt>{result.label}</dt>
+                <dd>{result.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="redteam" aria-labelledby="redteam-title">
+          <div className="wrap split">
+            <TurnsDiagram />
+            <div>
+              <h2 id="redteam-title">{REDTEAM.title}</h2>
+              <p className="meta">{REDTEAM.meta}</p>
+              <p className="lead">{REDTEAM.summary}</p>
+              <ul className="plain">
+                {REDTEAM.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <p className="links">
+                <Out href={REDTEAM.link}>Read the write-up on Kaggle</Out>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="pair" aria-label="More open-source projects">
+          <article>
+            <ArcLoop />
+            <h2>{ARC.title}</h2>
+            <p className="meta">{ARC.meta}</p>
+            <p>{ARC.summary}</p>
+            <p>{ARC.note}</p>
+            <p className="links">
+              <Out href={ARC.link}>GitHub</Out>
+            </p>
+          </article>
+          <article>
+            <SchematicDiagram />
+            <h2>{PCB.title}</h2>
+            <p className="meta">{PCB.meta}</p>
+            <p>{PCB.summary}</p>
+            <p>{PCB.note}</p>
+            <p className="links">
+              <Out href={PCB.link}>GitHub</Out>
+            </p>
+          </article>
+        </section>
+
+        <section className="experience" id="experience" aria-labelledby="experience-title">
+          <div className="wrap">
+            <h2 id="experience-title">Experience</h2>
+            <ol>
+              {EXPERIENCE.map((job) => (
+                <li key={job.period}>
+                  <p className="period">{job.period}</p>
+                  <div>
+                    <h3>{job.role}</h3>
+                    <p className="meta">{job.place}</p>
+                  </div>
+                  <p>{job.text}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="split record">
+              <div>
+                <h2>Credentials</h2>
+                <ul className="credentials">
+                  {CREDENTIALS.map((item) => (
+                    <li key={item.title}>
+                      {item.link ? (
+                        <Out href={item.link}>{item.title}</Out>
+                      ) : (
+                        <span>{item.title}</span>
+                      )}
+                      <p>{item.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h2>Education</h2>
+                <ul className="credentials">
+                  <li>
+                    <span>{EDUCATION.degree}</span>
+                    <p>{EDUCATION.school}</p>
+                  </li>
+                  <li>
+                    <span>{EDUCATION.honor}</span>
+                    <p>UT Dallas</p>
+                  </li>
+                  <li>
+                    <span>{EDUCATION.leadership}</span>
+                    <p>UT Dallas</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
-    </SmoothScroll>
+
+      <footer id="contact">
+        <div className="wrap">
+          <h2>Let’s converge on something good.</h2>
+          <a className="email" href={`mailto:${PERSON.email}`}>
+            {PERSON.email}
+          </a>
+          <p className="links">
+            <Out href={PERSON.linkedin}>LinkedIn</Out>
+            <Out href={PERSON.github}>GitHub</Out>
+            <a className="out" href={PERSON.resume}>
+              Résumé (PDF)
+            </a>
+          </p>
+          <p className="small">
+            {PERSON.name}, {PERSON.location}
+          </p>
+        </div>
+      </footer>
+    </>
   );
 }
