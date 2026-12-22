@@ -1,29 +1,95 @@
+import type { CSSProperties } from 'react';
+import { CrowdArt, FilterArt, HydraArt, PlatformArt } from '@/components/Art';
 import Convergence from '@/components/Convergence';
-import CopyCommand from '@/components/CopyCommand';
+import { CardGlow, PrismField } from '@/components/Effects';
 import NpmDownloads from '@/components/NpmDownloads';
-import { FeedbackChart, HydraDiagram, PlatformLayers, Receipt } from '@/components/Diagrams';
 import {
-  ARC,
   CREDENTIALS,
   EDUCATION,
   EXPERIENCE,
+  FIGURES,
   HERO,
-  HYDRA,
+  NPM_PACKAGE,
   PERSON,
-  REDTEAM,
-  TESSOLVE,
+  PROJECTS,
+  STATEMENT,
   VOLUNTEERING,
 } from '@/lib/content';
 import { npmDownloads } from '@/lib/npm';
 
-function Out({ href, children }: { href: string; children: React.ReactNode }) {
+const outside = { target: '_blank', rel: 'noopener noreferrer' };
+
+function Arrow() {
   return (
-    <a className="out" href={href} target="_blank" rel="noopener noreferrer">
+    <svg className="arrow" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+/** The name, letter by letter, so each one can drift away as the page scrolls. */
+function Name() {
+  let index = 0;
+  const count = PERSON.name.replace(' ', '').length;
+  return (
+    <h1>
+      <span className="hidden">{PERSON.name}</span>
+      <span aria-hidden="true">
+        {PERSON.name
+          .toUpperCase()
+          .split(' ')
+          .map((word) => (
+            <span className="word" key={word}>
+              {word.split('').map((letter, i) => {
+                const n = index++;
+                const angle = (n / count) * Math.PI * 2;
+                const style = {
+                  '--n': n,
+                  '--dx': `${Math.round(Math.cos(angle) * 34)}vw`,
+                  '--dy': `${Math.round(Math.sin(angle) * 34)}vh`,
+                  '--turn': `${((n * 47) % 120) - 60}deg`,
+                } as CSSProperties;
+                return (
+                  <span className="letter" key={i} style={style}>
+                    {letter}
+                  </span>
+                );
+              })}
+            </span>
+          ))}
+      </span>
+    </h1>
+  );
+}
+
+function Card({
+  project,
+  children,
+}: {
+  project: (typeof PROJECTS)[keyof typeof PROJECTS];
+  children: React.ReactNode;
+}) {
+  return (
+    <article className="card">
       {children}
-      <svg viewBox="0 0 12 12" aria-hidden="true">
-        <path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      </svg>
-    </a>
+      <h3>{project.title}</h3>
+      <p className="meta">{project.meta}</p>
+      <p>{project.text}</p>
+      {project.links.length > 0 && (
+        <p className="links">
+          {project.links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              aria-label={`${project.title} on ${link.label}`}
+              {...outside}
+            >
+              {link.label} <Arrow />
+            </a>
+          ))}
+        </p>
+      )}
+    </article>
   );
 }
 
@@ -35,216 +101,142 @@ export default async function Home() {
       <a className="skip" href="#work">
         Skip to the work
       </a>
-
-      <header className="site wrap">
-        <a className="name" href="#top">
-          {PERSON.name}
-        </a>
+      <header>
         <nav aria-label="Main">
           <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
 
       <main>
-        <div className="hero">
-          <div className="wrap opening" id="top">
-            <h1>{HERO.headline}</h1>
-            <div>
-              <p>{HERO.intro}</p>
-              <p className="proof">
-                {HERO.proof}{' '}
-                <a href={HYDRA.npm} target="_blank" rel="noopener noreferrer">
-                  <NpmDownloads initial={downloads} /> npm downloads
-                </a>
-                .
-              </p>
-              <div className="actions">
-                <a className="button" href="#work">
-                  See the work
-                </a>
-                <a className="button quiet" href={PERSON.resume}>
-                  Résumé (PDF)
-                </a>
-              </div>
-            </div>
+        <section className="hero">
+          <PrismField />
+          <Name />
+          <p>{HERO.line}</p>
+          <div className="buttons">
+            <a className="button main" href="#work">
+              See my work
+            </a>
+            <a className="button" href={PERSON.resume}>
+              Résumé
+            </a>
           </div>
+        </section>
+
+        <section className="statement">
+          <h2>
+            {STATEMENT.headline
+              .split('*')
+              .map((part, i) => (i % 2 ? <em key={part}>{part}</em> : part))}
+          </h2>
           <Convergence />
-        </div>
-
-        <section className="tessolve" id="work" aria-labelledby="tessolve-title">
-          <div className="wrap">
-            <div className="heading">
-              <h2 id="tessolve-title">{TESSOLVE.title}</h2>
-              <div>
-                <p className="meta">{TESSOLVE.meta}</p>
-                <p className="lead">{TESSOLVE.summary}</p>
+          <p>{STATEMENT.caption}</p>
+          <dl className="wrap">
+            {FIGURES.map((figure) => (
+              <div key={figure.value}>
+                <dt>{figure.label}</dt>
+                <dd>{figure.value}</dd>
               </div>
-            </div>
-            <PlatformLayers />
-            <dl className="figures four">
-              {TESSOLVE.figures.map((figure) => (
-                <div key={figure.value}>
-                  <dt>{figure.label}</dt>
-                  <dd>{figure.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="stack">{TESSOLVE.note}</p>
-          </div>
-        </section>
-
-        <section className="hydra-band" aria-labelledby="hydra-title">
-          <div className="wrap split">
+            ))}
             <div>
-              <h2 id="hydra-title">{HYDRA.title}</h2>
-              <p className="meta">{HYDRA.meta}</p>
-              <p className="lead">{HYDRA.summary}</p>
-              {HYDRA.decisions.map((decision) => (
-                <p className="decision" key={decision}>
-                  {decision}
-                </p>
-              ))}
-              <CopyCommand command={HYDRA.command} />
-              <p className="hosts">{HYDRA.hosts}</p>
-              <p className="links">
-                <Out href={HYDRA.github}>GitHub</Out>
-                <Out href={HYDRA.npm}>npm</Out>
-              </p>
+              <dt>Hail Hydra npm downloads</dt>
+              <dd>
+                <a href={`https://www.npmjs.com/package/${NPM_PACKAGE}`} {...outside}>
+                  <NpmDownloads initial={downloads} />
+                </a>
+              </dd>
             </div>
-            <HydraDiagram />
-          </div>
-          <div className="wrap split results">
-            <dl className="figures">
-              <div>
-                <dt>npm downloads</dt>
-                <dd>
-                  <a className="count" href={HYDRA.npm} target="_blank" rel="noopener noreferrer">
-                    <NpmDownloads initial={downloads} />
-                  </a>
-                </dd>
-              </div>
-              {HYDRA.results.map((result) => (
-                <div key={result.label}>
-                  <dt>{result.label}</dt>
-                  <dd>{result.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <Receipt />
+          </dl>
+        </section>
+
+        <section className="work wrap" id="work">
+          <h2>Featured work</h2>
+          <div className="cards">
+            <Card project={PROJECTS.tessolve}>
+              <PlatformArt />
+            </Card>
+            <Card project={PROJECTS.hydra}>
+              <HydraArt />
+            </Card>
+            <Card project={PROJECTS.redteam}>
+              <FilterArt />
+            </Card>
+            <Card project={PROJECTS.arc}>
+              <CrowdArt />
+            </Card>
           </div>
         </section>
 
-        <section className="redteam" aria-labelledby="redteam-title">
-          <div className="wrap">
-            <div className="heading">
-              <h2 id="redteam-title">{REDTEAM.title}</h2>
-              <div>
-                <p className="meta">{REDTEAM.meta}</p>
-                <p className="lead">{REDTEAM.summary}</p>
-              </div>
-            </div>
-            <ul className="points">
-              {REDTEAM.findings.map((finding) => (
-                <li key={finding.title}>
-                  <h3>{finding.title}</h3>
-                  <p>{finding.text}</p>
+        <section className="about wrap" id="about">
+          <div>
+            <h2>Experience</h2>
+            <ul>
+              {EXPERIENCE.map((job) => (
+                <li key={job.period}>
+                  <strong>{job.role}</strong>
+                  <span>{job.place}</span>
+                  <span className="period">{job.period}</span>
                 </li>
               ))}
             </ul>
-            <p className="links">
-              <Out href={REDTEAM.link}>Read the write-up on Kaggle</Out>
-            </p>
           </div>
-        </section>
-
-        <section className="arc" aria-labelledby="arc-title">
-          <div className="wrap split">
-            <div>
-              <h2 id="arc-title">{ARC.title}</h2>
-              <p className="meta">{ARC.meta}</p>
-              <p className="lead">{ARC.summary}</p>
-              <p className="note">{ARC.note}</p>
-              <p className="links">
-                <Out href={ARC.link}>GitHub</Out>
-              </p>
-            </div>
-            <FeedbackChart />
-          </div>
-        </section>
-
-        <section className="experience" id="experience" aria-labelledby="experience-title">
-          <div className="wrap">
-            <h2 id="experience-title">Experience</h2>
-            <ol>
-              {EXPERIENCE.map((job) => (
-                <li key={job.period}>
-                  <p className="period">{job.period}</p>
-                  <div>
-                    <h3>{job.role}</h3>
-                    <p className="meta">{job.place}</p>
-                  </div>
-                  <p>{job.text}</p>
+          <div>
+            <h2>Credentials</h2>
+            <ul>
+              {CREDENTIALS.map((item) => (
+                <li key={item.title}>
+                  {'link' in item ? (
+                    <a href={item.link} {...outside}>
+                      {item.title} <Arrow />
+                    </a>
+                  ) : (
+                    <strong>{item.title}</strong>
+                  )}
                 </li>
               ))}
-            </ol>
-
-            <div className="split record">
-              <div>
-                <h2>Credentials</h2>
-                <ul className="credentials">
-                  {CREDENTIALS.map((item) => (
-                    <li key={item.title}>
-                      {item.link ? (
-                        <Out href={item.link}>{item.title}</Out>
-                      ) : (
-                        <span>{item.title}</span>
-                      )}
-                      <p>{item.detail}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h2>Education</h2>
-                <ul className="credentials">
-                  <li>
-                    <span>{EDUCATION.degree}</span>
-                    <p>{EDUCATION.school}</p>
-                  </li>
-                </ul>
-                <h2 className="second">Volunteering</h2>
-                <ul className="credentials">
-                  <li>
-                    <span>{VOLUNTEERING.role}</span>
-                    <p>{VOLUNTEERING.place}</p>
-                  </li>
-                </ul>
-              </div>
-            </div>
+            </ul>
+          </div>
+          <div>
+            <h2>Education</h2>
+            <ul>
+              <li>
+                <strong>{EDUCATION.title}</strong>
+                <span>{EDUCATION.place}</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2>Volunteering</h2>
+            <ul>
+              <li>
+                <strong>{VOLUNTEERING.title}</strong>
+                <span>{VOLUNTEERING.place}</span>
+              </li>
+            </ul>
           </div>
         </section>
       </main>
 
       <footer id="contact">
-        <div className="wrap">
-          <h2>Let’s converge on something good.</h2>
-          <a className="email" href={`mailto:${PERSON.email}`}>
-            {PERSON.email}
+        <h2>Let’s converge on something good.</h2>
+        <div className="buttons">
+          <a className="button main" href={`mailto:${PERSON.email}`}>
+            Email me
           </a>
-          <p className="links">
-            <Out href={PERSON.linkedin}>LinkedIn</Out>
-            <Out href={PERSON.github}>GitHub</Out>
-            <a className="out" href={PERSON.resume}>
-              Résumé (PDF)
-            </a>
-          </p>
-          <p className="small">
-            {PERSON.name}, {PERSON.location}
-          </p>
+          <a className="button" href={PERSON.linkedin} {...outside}>
+            LinkedIn
+          </a>
+          <a className="button" href={PERSON.github} {...outside}>
+            GitHub
+          </a>
+          <a className="button" href={PERSON.resume}>
+            Résumé
+          </a>
         </div>
+        <p>{PERSON.email}</p>
       </footer>
+      <CardGlow />
     </>
   );
 }

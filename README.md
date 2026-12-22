@@ -5,7 +5,8 @@ The source of [ar6420.github.io/Portfolio](https://ar6420.github.io/Portfolio/),
 - **Words and numbers:** `src/lib/content.ts` holds all of them. Edit that file to update the page.
 - **Résumé:** replace `public/AdarshBalanolla_RESUME.pdf` and keep the file name.
 - **Look:** `src/app/globals.css`.
-- **Hero drawing:** `src/lib/convergence.ts` calculates the lines.
+- **Opening light ring:** `src/lib/prismField.ts`, with a still image for browsers without WebGL.
+- **Wave drawing:** `src/lib/convergence.ts` calculates the lines.
 
 ```bash
 npm ci

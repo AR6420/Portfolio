@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from 'next';
-import { archivo, jetbrainsMono } from '@/styles/fonts';
-import { HYDRA, PERSON, SITE_URL } from '@/lib/content';
+import { outfit, spaceGrotesk } from '@/styles/fonts';
+import { NPM_PACKAGE, PERSON, SITE_URL } from '@/lib/content';
 import './globals.css';
 
 const title = `${PERSON.name}, ${PERSON.role} for semiconductor engineering`;
 const description =
   'Adarsh Balanolla builds AI agents for semiconductor engineering at Tessolve, and Hail Hydra, an open-source multi-agent toolkit for AI coding tools.';
 const image = {
-  url: `${SITE_URL}og.png`,
+  url: `${SITE_URL}og.jpg`,
   width: 1200,
   height: 630,
-  alt: 'Adarsh Balanolla, GenAI Engineer, above colored lines converging on a square wave',
+  alt: 'Adarsh Balanolla, GenAI Engineer, inside a ring of prism-colored light',
 };
 
 export const metadata: Metadata = {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description, images: [image] },
 };
 
-export const viewport: Viewport = { themeColor: '#0a0b10', colorScheme: 'light' };
+export const viewport: Viewport = { themeColor: '#000000', colorScheme: 'dark' };
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -40,12 +40,12 @@ const structuredData = {
   url: SITE_URL,
   worksFor: { '@type': 'Organization', name: PERSON.company },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'The University of Texas at Dallas' },
-  sameAs: [PERSON.github, PERSON.linkedin, HYDRA.npm],
+  sameAs: [PERSON.github, PERSON.linkedin, `https://www.npmjs.com/package/${NPM_PACKAGE}`],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${outfit.variable}`}>
       <body>
         {children}
         <script
