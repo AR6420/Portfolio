@@ -1,13 +1,12 @@
 import Convergence from '@/components/Convergence';
 import CopyCommand from '@/components/CopyCommand';
 import NpmDownloads from '@/components/NpmDownloads';
-import { ArcLoop, HydraDiagram, RequestField, TurnsDiagram } from '@/components/Diagrams';
+import { FeedbackChart, HydraDiagram, PlatformLayers, Receipt } from '@/components/Diagrams';
 import {
   ARC,
   CREDENTIALS,
   EDUCATION,
   EXPERIENCE,
-  FIGURES,
   HERO,
   HYDRA,
   PERSON,
@@ -54,6 +53,13 @@ export default async function Home() {
             <h1>{HERO.headline}</h1>
             <div>
               <p>{HERO.intro}</p>
+              <p className="proof">
+                {HERO.proof}{' '}
+                <a href={HYDRA.npm} target="_blank" rel="noopener noreferrer">
+                  <NpmDownloads initial={downloads} /> downloads of Hail Hydra
+                </a>{' '}
+                on npm.
+              </p>
               <div className="actions">
                 <a className="button" href="#work">
                   See the work
@@ -76,27 +82,16 @@ export default async function Home() {
                 <p className="lead">{TESSOLVE.summary}</p>
               </div>
             </div>
-            <RequestField />
-            <dl className="figures">
-              {FIGURES.map((figure) => (
+            <PlatformLayers />
+            <dl className="figures four">
+              {TESSOLVE.figures.map((figure) => (
                 <div key={figure.value}>
                   <dt>{figure.label}</dt>
                   <dd>{figure.value}</dd>
                 </div>
               ))}
             </dl>
-            <ul className="points">
-              {TESSOLVE.points.map((point) => (
-                <li key={point.title}>
-                  <h3>{point.title}</h3>
-                  <p>{point.text}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="stack">
-              Built with {TESSOLVE.stack.slice(0, -1).join(', ')} and {TESSOLVE.stack.at(-1)}.{' '}
-              {TESSOLVE.note}
-            </p>
+            <p className="stack">{TESSOLVE.note}</p>
           </div>
         </section>
 
@@ -117,40 +112,24 @@ export default async function Home() {
             </div>
             <HydraDiagram />
           </div>
-          <dl className="wrap figures four">
-            <div>
-              <dt>npm downloads</dt>
-              <dd>
-                <a className="count" href={HYDRA.npm} target="_blank" rel="noopener noreferrer">
-                  <NpmDownloads initial={downloads} />
-                </a>
-              </dd>
-            </div>
-            {HYDRA.results.map((result) => (
-              <div key={result.label}>
-                <dt>{result.label}</dt>
-                <dd>{result.value}</dd>
+          <div className="wrap split results">
+            <dl className="figures">
+              <div>
+                <dt>npm downloads</dt>
+                <dd>
+                  <a className="count" href={HYDRA.npm} target="_blank" rel="noopener noreferrer">
+                    <NpmDownloads initial={downloads} />
+                  </a>
+                </dd>
               </div>
-            ))}
-          </dl>
-        </section>
-
-        <section className="redteam" aria-labelledby="redteam-title">
-          <div className="wrap split">
-            <TurnsDiagram />
-            <div>
-              <h2 id="redteam-title">{REDTEAM.title}</h2>
-              <p className="meta">{REDTEAM.meta}</p>
-              <p className="lead">{REDTEAM.summary}</p>
-              <ul className="plain">
-                {REDTEAM.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-              <p className="links">
-                <Out href={REDTEAM.link}>Read the write-up on Kaggle</Out>
-              </p>
-            </div>
+              {HYDRA.results.map((result) => (
+                <div key={result.label}>
+                  <dt>{result.label}</dt>
+                  <dd>{result.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <Receipt />
           </div>
         </section>
 
@@ -165,7 +144,30 @@ export default async function Home() {
                 <Out href={ARC.link}>GitHub</Out>
               </p>
             </div>
-            <ArcLoop />
+            <FeedbackChart />
+          </div>
+        </section>
+
+        <section className="redteam" aria-labelledby="redteam-title">
+          <div className="wrap">
+            <div className="heading">
+              <h2 id="redteam-title">{REDTEAM.title}</h2>
+              <div>
+                <p className="meta">{REDTEAM.meta}</p>
+                <p className="lead">{REDTEAM.summary}</p>
+              </div>
+            </div>
+            <ul className="points">
+              {REDTEAM.findings.map((finding) => (
+                <li key={finding.title}>
+                  <h3>{finding.title}</h3>
+                  <p>{finding.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="links">
+              <Out href={REDTEAM.link}>Read the write-up on Kaggle</Out>
+            </p>
           </div>
         </section>
 
@@ -207,10 +209,6 @@ export default async function Home() {
                   <li>
                     <span>{EDUCATION.degree}</span>
                     <p>{EDUCATION.school}</p>
-                  </li>
-                  <li>
-                    <span>{EDUCATION.honor}</span>
-                    <p>UT Dallas</p>
                   </li>
                 </ul>
                 <h2 className="second">Volunteering</h2>

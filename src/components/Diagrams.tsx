@@ -1,23 +1,21 @@
-import { ARC, HYDRA } from '@/lib/content';
+import { ARC, HYDRA, TESSOLVE } from '@/lib/content';
 
-/** 125 columns by 40 rows: one dot for each of a day's 5,000 requests. */
-export function RequestField() {
+/** The platform as a cross-section: people on top, on-premises serving at the base. */
+export function PlatformLayers() {
+  const { ask, agents, tools, base } = TESSOLVE.layers;
   return (
-    <figure className="field">
-      <svg
-        viewBox="0 0 1250 400"
-        role="img"
-        aria-label="A grid of 5,000 dots, one for each request in a day."
-      >
-        <defs>
-          <pattern id="dot" width="10" height="10" patternUnits="userSpaceOnUse">
-            <circle cx="5" cy="5" r="2.6" fill="currentColor" />
-          </pattern>
-        </defs>
-        <rect width="1250" height="400" fill="url(#dot)" />
-      </svg>
-      <figcaption>One day on the platform: 5,000 requests, one dot each.</figcaption>
-    </figure>
+    <ol className="layers" aria-label="How the platform is built, from top to bottom">
+      <li className="ask">{ask}</li>
+      <li className="agents">
+        <ul aria-label="Agents">
+          {agents.map((agent) => (
+            <li key={agent}>{agent}</li>
+          ))}
+        </ul>
+      </li>
+      <li className="tools">{tools}</li>
+      <li className="base">{base}</li>
+    </ol>
   );
 }
 
@@ -67,34 +65,75 @@ export function HydraDiagram() {
   );
 }
 
-/** A conversation, one bar per message, with the turn under test marked. */
-export function TurnsDiagram() {
-  const turns = [46, 62, 54, 70, 58, 78, 66];
+const dollars = (value: number) => `$${value.toFixed(3)}`;
+
+/** What one session cost, next to the same tokens sent to a single model. */
+export function Receipt() {
+  const { baseline, actual, caption } = HYDRA.receipt;
   return (
-    <div
-      className="turns"
-      role="img"
-      aria-label="Seven messages in a conversation. The last one is marked as the one under test."
-    >
-      {turns.map((width, i) => (
-        <span
-          key={i}
-          className={i % 2 ? 'reply' : undefined}
-          data-test={i === turns.length - 1 ? '' : undefined}
-          style={{ width: `${width}%` }}
-        />
-      ))}
-      <p>The context shifts with every message.</p>
-    </div>
+    <figure className="receipt">
+      <dl>
+        <dt>{baseline.label}</dt>
+        <dd>
+          <span className="bar" style={{ width: '100%' }} />
+          <b>{dollars(baseline.total)}</b>
+        </dd>
+        <dt>{actual.label}</dt>
+        <dd>
+          <span
+            className="bar parts"
+            style={{ width: `${(actual.total / baseline.total) * 100}%` }}
+          >
+            {actual.parts.map((part) => (
+              <i
+                key={part.model}
+                className={part.model.toLowerCase()}
+                style={{ flexGrow: part.cost * 1000 }}
+              />
+            ))}
+          </span>
+          <b>{dollars(actual.total)}</b>
+        </dd>
+      </dl>
+      <p className="parts-key">
+        {actual.parts.map((part) => (
+          <span key={part.model} className={part.model.toLowerCase()}>
+            {part.model} {dollars(part.cost)}
+          </span>
+        ))}
+      </p>
+      <figcaption>{caption}</figcaption>
+    </figure>
   );
 }
 
-export function ArcLoop() {
+/** Each scenario's average score before and after one round of feedback. */
+export function FeedbackChart() {
   return (
-    <ol className="loop">
-      {ARC.steps.map((step) => (
-        <li key={step}>{step}</li>
-      ))}
-    </ol>
+    <figure className="feedback">
+      <h3>{ARC.finding}</h3>
+      <ul>
+        {ARC.results.map(({ scenario, before, after }) => (
+          <li key={scenario} className={after < before ? 'fell' : undefined}>
+            <span className="scenario">{scenario}</span>
+            <span className="track" aria-hidden="true">
+              <i
+                className="change"
+                style={{
+                  left: `${Math.min(before, after)}%`,
+                  width: `${Math.abs(after - before)}%`,
+                }}
+              />
+              <i className="before" style={{ left: `${before}%` }} />
+              <i className="after" style={{ left: `${after}%` }} />
+            </span>
+            <span className="scores">
+              {before.toFixed(1)} to <b>{after.toFixed(1)}</b>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <figcaption>{ARC.caveat}</figcaption>
+    </figure>
   );
 }

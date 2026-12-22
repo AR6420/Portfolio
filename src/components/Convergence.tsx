@@ -25,13 +25,23 @@ export default function Convergence() {
             d={line.path}
             fill="none"
             stroke={line.color}
-            className={i + 1 === shown ? 'current' : i + 1 > shown ? 'future' : undefined}
+            className={
+              i + 1 === shown
+                ? 'current'
+                : i + 1 < shown
+                  ? undefined
+                  : i + 1 === ATTEMPTS
+                    ? 'goal'
+                    : 'future'
+            }
             style={{ '--i': i } as CSSProperties}
           />
         ))}
       </svg>
       <div className="wrap control">
-        <p aria-live="polite">{settled ? HERO.settled : HERO.early}</p>
+        <p aria-live="polite">
+          {HERO.early} {settled && HERO.settled}
+        </p>
         <label htmlFor="iteration">
           Iteration <output htmlFor="iteration">{shown}</output> of {ATTEMPTS}
         </label>

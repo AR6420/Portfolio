@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { archivo, jetbrainsMono } from '@/styles/fonts';
-import { PERSON, SITE_URL } from '@/lib/content';
+import { HYDRA, PERSON, SITE_URL } from '@/lib/content';
 import './globals.css';
 
-const title = `${PERSON.name}, ${PERSON.role}`;
+const title = `${PERSON.name}, ${PERSON.role} for semiconductor engineering`;
 const description =
   'Adarsh Balanolla builds AI agents for semiconductor engineering at Tessolve, and Hail Hydra, an open-source multi-agent toolkit for AI coding tools.';
 const image = {
@@ -40,7 +40,7 @@ const structuredData = {
   url: SITE_URL,
   worksFor: { '@type': 'Organization', name: PERSON.company },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'The University of Texas at Dallas' },
-  sameAs: [PERSON.github, PERSON.linkedin],
+  sameAs: [PERSON.github, PERSON.linkedin, HYDRA.npm],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -130,7 +130,7 @@ section {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  padding: 0 22px;
+  padding: 0 18px;
   border: 1.5px solid var(--paper);
   border-radius: 4px;
   background: var(--paper);
@@ -248,6 +248,19 @@ h1 {
   font-size: 18px;
 }
 
+.opening .proof {
+  margin-top: 14px;
+  color: var(--paper);
+}
+
+.proof a {
+  text-underline-offset: 4px;
+}
+
+.proof a:hover {
+  color: var(--cyan);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -263,10 +276,8 @@ h1 {
 
 .convergence svg {
   display: block;
-  flex: 1;
+  flex: 1 0 clamp(200px, 34vh, 520px);
   width: 100%;
-  height: 300px;
-  min-height: 240px;
 }
 
 .convergence path {
@@ -280,6 +291,10 @@ h1 {
 .convergence path.current {
   stroke-width: 4;
   opacity: 1;
+}
+
+.convergence path.goal {
+  opacity: 0.35;
 }
 
 .convergence path.future {
@@ -362,16 +377,6 @@ input[type='range']::-moz-range-thumb {
   margin-bottom: 10px;
 }
 
-.field {
-  margin-top: clamp(32px, 5vw, 64px);
-  color: var(--blue);
-}
-
-.field svg {
-  display: block;
-  width: 100%;
-}
-
 figcaption {
   margin-top: 14px;
   color: var(--ink-soft);
@@ -433,6 +438,55 @@ figcaption {
   color: var(--ink-soft);
 }
 
+/* The platform drawn as layers */
+.layers {
+  display: grid;
+  gap: 6px;
+  margin-top: clamp(32px, 5vw, 64px);
+  color: var(--paper);
+  font-size: clamp(17px, 1.9vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.layers > li {
+  display: grid;
+  align-items: center;
+  min-height: clamp(64px, 7vw, 92px);
+  padding: 12px clamp(18px, 2.4vw, 32px);
+}
+
+.layers .ask {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+.layers .agents {
+  padding: 0;
+}
+
+.layers ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.layers ul li {
+  display: grid;
+  align-items: end;
+  min-height: clamp(84px, 12vw, 156px);
+  padding: 16px clamp(14px, 2.4vw, 32px);
+  background: var(--blue);
+}
+
+.layers .tools {
+  background: #1230b8;
+}
+
+.layers .base {
+  background: var(--ink);
+}
+
 /* Hail Hydra */
 .hydra-band {
   background: var(--ink);
@@ -446,13 +500,11 @@ figcaption {
   color: var(--night-soft);
 }
 
-.hydra-band .meta,
-.redteam .meta {
+.hydra-band .meta {
   margin-top: 12px;
 }
 
-.hydra-band .lead,
-.redteam .lead {
+.hydra-band .lead {
   margin-top: 24px;
 }
 
@@ -472,7 +524,8 @@ figcaption {
     500 15px/1.5 var(--font-mono),
     ui-monospace,
     monospace;
-  overflow-wrap: anywhere;
+  overflow-x: auto;
+  white-space: nowrap;
 }
 
 .command button {
@@ -498,6 +551,7 @@ figcaption {
 .hydra svg {
   display: block;
   width: 100%;
+  max-width: 620px;
 }
 
 .hydra figcaption {
@@ -529,42 +583,74 @@ figcaption {
   color: var(--cyan);
 }
 
-/* Red-teaming */
-.turns {
+.results {
+  align-items: start;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.results .figures {
+  margin-top: 0;
+}
+
+.results .figures dd {
+  font-size: clamp(26px, 2.7vw, 36px);
+}
+
+.receipt dt {
+  margin-bottom: 6px;
+}
+
+.receipt dd {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-right: 76px;
 }
 
-.turns span {
-  height: clamp(28px, 3.4vw, 44px);
-  border-radius: 6px;
-  background: var(--line);
+.receipt dd b {
+  margin-right: -76px;
+  font-variant-numeric: tabular-nums;
 }
 
-.turns .reply {
-  align-self: flex-end;
-  background: var(--ink);
+.bar {
+  display: flex;
+  height: 30px;
+  background: #6d7285;
 }
 
-.turns [data-test] {
-  align-self: flex-end;
-  background: var(--rose);
+.bar i {
+  flex-basis: 0;
 }
 
-.turns p {
-  align-self: flex-end;
-  color: var(--ink-soft);
+.receipt i.haiku,
+.parts-key .haiku::before {
+  background: var(--cyan);
+}
+
+.receipt i.sonnet,
+.parts-key .sonnet::before {
+  background: var(--violet);
+}
+
+.receipt i.opus,
+.parts-key .opus::before {
+  background: var(--paper);
+}
+
+.parts-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
   font-size: 15px;
 }
 
-.plain {
-  margin: 24px 0 16px;
-}
-
-.plain li {
-  padding-block: 12px;
-  border-top: 1px solid var(--line);
+.parts-key span::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 8px;
 }
 
 /* A.R.C Studio */
@@ -590,61 +676,70 @@ figcaption {
   outline-color: var(--paper);
 }
 
-.loop,
-.loop {
+.feedback ul {
+  margin-top: 20px;
+}
+
+.feedback li {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 44px;
-}
-
-.loop li {
-  position: relative;
-  display: flex;
+  grid-template-columns: 8.2em minmax(0, 1fr) 7em;
+  gap: 6px 16px;
   align-items: center;
-  justify-content: center;
-  padding: 10px;
-  border: 2px solid currentColor;
-  border-radius: 6px;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
+  min-height: 48px;
 }
 
-/* The steps run clockwise, so the third sits bottom right and the fourth bottom left. */
-.loop li:nth-child(3) {
-  order: 4;
+.scores {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
-.loop li:nth-child(4) {
-  order: 3;
+.track {
+  position: relative;
+  height: 2px;
+  background: rgb(255 255 255 / 40%);
 }
 
-.loop li::after {
+.track i {
   position: absolute;
-  font-size: 24px;
-  line-height: 1;
 }
 
-.loop li:nth-child(1)::after {
-  content: '→';
-  right: -36px;
+.change {
+  top: -3px;
+  height: 8px;
+  background: var(--paper);
 }
 
-.loop li:nth-child(2)::after {
-  content: '↓';
-  bottom: -30px;
-  left: calc(50% - 12px);
+.before,
+.after {
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: var(--blue);
 }
 
-.loop li:nth-child(3)::after {
-  content: '←';
-  left: -36px;
+.after {
+  background: var(--paper);
 }
 
-.loop li:nth-child(4)::after {
-  content: '↑';
-  top: -30px;
-  left: calc(50% - 12px);
+.fell .change,
+.fell .after {
+  border-color: #ffb3d1;
+  background: #ffb3d1;
+}
+
+.arc figcaption {
+  color: var(--paper);
+}
+
+.redteam .links {
+  margin-top: 28px;
+}
+
+.redteam {
+  padding-bottom: 0;
 }
 
 /* Experience and record */
@@ -686,13 +781,12 @@ figcaption {
 }
 
 .credentials li {
-  padding-block: 14px;
+  padding-block: 10px;
   border-top: 1px solid var(--line);
 }
 
 .credentials li > span {
   display: block;
-  padding-block: 9px;
   font-weight: 600;
 }
 
@@ -748,9 +842,15 @@ footer h2 {
   color: var(--paper);
 }
 
+/* The opening needs more room than the rest for its buttons */
+@media (max-width: 960px) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Below 860px everything stacks */
 @media (max-width: 860px) {
-  .opening,
   .heading,
   .split,
   .points {
@@ -762,7 +862,7 @@ footer h2 {
   }
 
   .control input {
-    grid-column: 1 / -1;
+    grid-column: 1 / 3;
   }
 
   .figures.four {
@@ -772,36 +872,74 @@ footer h2 {
   .experience ol li {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .redteam .turns {
-    order: 2;
-  }
 }
 
 @media (max-width: 560px) {
+  section {
+    padding-block: 52px;
+  }
+
+  .redteam {
+    padding-bottom: 0;
+  }
+
+  .layers ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layers ul li {
+    align-items: center;
+    min-height: 56px;
+  }
+
+  .feedback li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 8px 14px;
+  }
+
+  .scenario,
+  .scores {
+    grid-row: 1;
+  }
+
+  .scenario {
+    grid-column: 1;
+  }
+
+  .scores {
+    grid-column: 2;
+  }
+
+  .track {
+    grid-row: 2;
+    grid-column: 1 / 3;
+    margin: 10px 9px;
+  }
+
+  .command code {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+
+  .command button {
+    min-width: 76px;
+  }
+
   .site a[href='#experience'] {
     display: none;
   }
 
-  .figures:not(.four) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .control p {
-    grid-column: 1 / -1;
+    grid-column: 1 / 3;
+    grid-row: 1;
   }
 
-  .loop {
-    gap: 32px 36px;
-    font-size: 15px;
+  .control label {
+    grid-row: 2;
   }
 
-  .loop li:nth-child(1)::after {
-    right: -32px;
-  }
-
-  .loop li:nth-child(3)::after {
-    left: -32px;
+  .control input {
+    grid-row: 3;
   }
 }
 
@@ -837,9 +975,36 @@ footer h2 {
   }
 
   .hero,
+  .site,
   .hydra-band,
+  .arc,
   footer {
     background: none;
     color: var(--ink);
+  }
+
+  .hero *,
+  .hydra-band *,
+  .arc *,
+  .layers *,
+  footer * {
+    color: var(--ink) !important;
+  }
+
+  .hydra text {
+    fill: var(--ink);
+  }
+
+  .layers,
+  .receipt,
+  .feedback,
+  .hydra {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .layers li {
+    border: 1px solid var(--ink);
+    background: none !important;
   }
 }
